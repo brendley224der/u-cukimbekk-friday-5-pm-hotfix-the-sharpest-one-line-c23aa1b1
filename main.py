@@ -11,12 +11,17 @@ weekend notices anything is wrong.
 """
 import os
 
+# The gate allows 1-100 characters; keep the line well inside it so the
+# subject stays glanceable in a log at 5 PM on a Friday.
+MAX_LEN = 100
+
 LINE = "Revert the 5pm deploy that broke login before the weekend notices"
 
 
 def main():
     assert "\n" not in LINE, "entry must be a single line"
-    assert 1 <= len(LINE) <= 100, f"entry is {len(LINE)} chars, must be 1-100"
+    assert LINE == LINE.strip(), "entry must not start or end with whitespace"
+    assert 1 <= len(LINE) <= MAX_LEN, f"entry is {len(LINE)} chars, must be 1-{MAX_LEN}"
     out_dir = "/output" if os.path.isdir("/output") else os.path.join(os.getcwd(), "output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
